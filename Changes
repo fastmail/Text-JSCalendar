@@ -1,6 +1,6 @@
 Revision history for Perl extension Text::JSCalendar
 
-0.13  unreleased
+0.13  2026-12-14
 	- security: a recurrence period's candidates count towards
 	  $MaxExpandWork before they are built.  A yearly rule listing every
 	  day, hour, minute and second built 32 million timestamps in one
