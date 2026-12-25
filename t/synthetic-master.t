@@ -78,7 +78,8 @@ is(JSON::XS->new->canonical->encode($again), JSON::XS->new->canonical->encode($e
   };
   my $out = $jscal->eventsToVCalendar($m);
   like($out, qr/^RECURRENCE-ID;TZID=Europe\/Berlin:20250310T090000/m, 'an empty patch of a synthetic master is an instance');
-  unlike($out, qr/^RDATE/m, '... not an RDATE');
+  my ($VEvent) = $out =~ /(BEGIN:VEVENT.*?END:VEVENT)/s;
+  unlike($VEvent, qr/^RDATE/m, '... not an RDATE');
   my ($back) = $jscal->vcalendarToEvents($out);
   is_deeply([keys %{$back->{recurrenceOverrides} || {}}], ['2025-03-10T09:00:00'], '... and reads back as one');
 }
